@@ -3,11 +3,11 @@ resolver = "3"
 members = ["crates/*", "xtask"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.90"
-repository = "https://github.com/arpeggi5150/SolPlugs"
+repository = "https://github.com/ZeeCreations/SolPlugs"
 
 [workspace.dependencies]
 solplugs-pitch-core = { path = "crates/pitch-core" }

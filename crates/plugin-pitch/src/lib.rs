@@ -23,7 +23,7 @@ pub const NAME: &str = "SolPlugs Pitch";
 /// Vendor.
 pub const VENDOR: &str = "SolPlugs";
 /// Project URL.
-pub const URL: &str = "https://github.com/arpeggi5150/SolPlugs";
+pub const URL: &str = "https://github.com/ZeeCreations/SolPlugs";
 /// Version.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// CLAP plugin id.

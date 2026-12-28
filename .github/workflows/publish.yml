@@ -5,6 +5,9 @@
 # runner and creates a published GitHub Release in SolPlugs-Releases with one zip per plugin
 # format (VST3, CLAP) and SHA256SUMS.txt. No hand steps after the trigger.
 #
+# Build only: run it by hand with "build_only" ticked. It builds and zips the plugins on Windows and keeps
+# the zips on the run page; it makes no token and publishes nothing, so it works when the version is already out.
+#
 # Upload token: made fresh in each job from the ZeeCreations Publisher App (org secrets RELEASE_APP_ID and
 # RELEASE_APP_PRIVATE_KEY), with Contents read + write on ZeeCreations/SolPlugs-Releases only. The personal
 # token used before stopped working when the repos moved to ZeeCreations. The workflow never falls back to
@@ -20,6 +23,10 @@ on:
         description: "Release tag, e.g. v0.1.0 (empty: v + the version in Cargo.toml). Must match Cargo.toml."
         type: string
         default: ""
+      build_only:
+        description: "Only build and keep the zips on the run page. Publishes nothing."
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -44,6 +51,7 @@ jobs:
     steps:
       - name: App private key (check, repair paste damage, mask)
         id: app-key
+        if: ${{ !inputs.build_only }}
         shell: bash
         env:
           RAW_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -52,6 +60,7 @@ jobs:
           bash "$RUNNER_TEMP/app-key.sh"
       - name: Upload token for SolPlugs-Releases only
         id: upload-token
+        if: ${{ !inputs.build_only }}
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ secrets.RELEASE_APP_ID }}
@@ -83,6 +92,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "Publishing SolPlugs $version as $tag to $RELEASES_REPO"
       - name: Check the token reaches the target and the release is new
+        if: ${{ !inputs.build_only }}
         env:
           GH_TOKEN: ${{ steps.upload-token.outputs.token }}
           TAG: ${{ steps.tag.outputs.tag }}
@@ -152,6 +162,7 @@ jobs:
           "sums=$sums" >> $env:GITHUB_OUTPUT
       - name: App private key (check, repair paste damage, mask)
         id: app-key
+        if: ${{ !inputs.build_only }}
         shell: bash
         env:
           RAW_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -160,6 +171,7 @@ jobs:
           bash "$RUNNER_TEMP/app-key.sh"
       - name: Upload token for SolPlugs-Releases only
         id: upload-token
+        if: ${{ !inputs.build_only }}
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ secrets.RELEASE_APP_ID }}
@@ -167,7 +179,16 @@ jobs:
           owner: ZeeCreations
           repositories: SolPlugs-Releases
           permission-contents: write
+      - name: Keep the zips on the run page (build only)
+        if: ${{ inputs.build_only }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: solplugs-windows-x64
+          path: ${{ runner.temp }}/release/*
+          if-no-files-found: error
+          retention-days: 14
       - name: Publish to SolPlugs-Releases
+        if: ${{ !inputs.build_only }}
         shell: pwsh
         env:
           GH_TOKEN: ${{ steps.upload-token.outputs.token }}
