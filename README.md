@@ -20,4 +20,4 @@ The zips stay where each package publishes them: SolPlugs in SolPlugs-Releases, 
 
 ## Releases
 
-Downloads are published to [ZeeCreations/SolPlugs-Releases](https://github.com/ZeeCreations/SolPlugs-Releases) by the central pipeline, with no token in this repo: bump `[workspace.package] version` and merge. Every hour AI-Vault's `solplugs-release.yml` sees the new version, builds the VST3 and CLAP bundles on a self-hosted Windows runner and stages them; the publisher in ZeeCreations/shared-workflows publishes one zip per format plus `SHA256SUMS.txt`, and the Registrar registers the release and pushes the Master Board card.
+Downloads are published to [ZeeCreations/SolPlugs-Releases](https://github.com/ZeeCreations/SolPlugs-Releases) by the central pipeline, with no token in this repo: bump `[workspace.package] version` and merge. Every hour AI-Vault's `solplugs-release.yml` sees the new version, builds the VST3 and CLAP bundles on the sm-build runner and stages them; the publisher in ZeeCreations/shared-workflows publishes one zip per format plus `SHA256SUMS.txt`, and the Registrar registers the release and pushes the Master Board card.
