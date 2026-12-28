@@ -1692,7 +1692,7 @@ dependencies = [
 
 [[package]]
 name = "solplugs-pitch"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clack-extensions",
  "clack-plugin",
@@ -1708,7 +1708,7 @@ dependencies = [
 
 [[package]]
 name = "solplugs-pitch-app"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "arc-swap",
  "egui",
@@ -1722,7 +1722,7 @@ dependencies = [
 
 [[package]]
 name = "solplugs-pitch-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "hound",
  "rustfft",
@@ -2353,7 +2353,7 @@ checksum = "b9cc00251562a284751c9973bace760d86c0276c471b4be569fe6b068ee97a56"
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "libloading",
  "vst3",
